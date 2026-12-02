@@ -1,0 +1,7 @@
+:root {
+  --radius-pill: 999px;
+  --radius-image: 12px;
+  --radius-card: 18px;
+  --radius-block: 24px;
+  --radius-hero: clamp(24px, 2.5vw, 36px);
+}

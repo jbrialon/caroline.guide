@@ -1,0 +1,52 @@
+---
+import ServiceCard from "./ServiceCard.astro";
+import { services, type Service } from "../../data/services";
+
+interface Props {
+  category: Service["category"];
+  eyebrow: string;
+  title: string;
+  firstOpen?: boolean;
+}
+
+const { category, eyebrow, title, firstOpen = false } = Astro.props;
+const columnServices = services.filter((service) => service.category === category);
+---
+
+<div class="service-column" style={`--accent: var(--color-${category})`}>
+  <p class="service-column__eyebrow eyebrow">{eyebrow}</p>
+  <h2 class="heading-2">{title}</h2>
+  <div class="service-column__cards">
+    {columnServices.map((service, index) => <ServiceCard service={service} open={firstOpen && index === 0} />)}
+  </div>
+  <slot />
+</div>
+
+<style>
+  .service-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .service-column__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+
+  .service-column__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>

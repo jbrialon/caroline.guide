@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import ServicesSection from "../components/sections/ServicesSection.astro";
+---
+
+<BaseLayout>
+  <main class="page">
+    <HeroSection />
+    <ServicesSection />
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(0px, 2vw, 28px);
+
+    @media (width < 640px) {
+      max-width: 480px;
+    }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import backgroundTop from "../../assets/background-top.jpg";
+import logo from "../../assets/logo.png";
+import FacebookIcon from "../../icons/facebook.svg";
+import { site } from "../../data/site";
+---
+
+<section class="hero">
+  <div class="hero__frame">
+    <Image
+      class="hero__background"
+      src={backgroundTop}
+      alt=""
+      widths={[640, 960, 1280, 1920, 2560]}
+      sizes="(min-width: 1280px) 1280px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+    <Image class="hero__logo" src={logo} alt={site.name} width={300} loading="eager" />
+    <div class="hero__content">
+      <div class="hero__text">
+        <h1 class="heading-1">{site.name}</h1>
+        <p class="hero__tagline">{site.tagline}</p>
+      </div>
+      <div class="hero__actions">
+        <a class="hero__book" href="#contact">Réserver</a>
+        <a class="hero__facebook" href={site.facebookUrl} target="_blank" rel="noopener" aria-label="Facebook">
+          <FacebookIcon width={18} height={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 12px;
+  }
+
+  .hero__frame {
+    --overlay: linear-gradient(180deg, rgb(15 25 18 / 0.4) 0%, rgb(15 25 18 / 0) 35%, rgb(15 25 18 / 0.6) 100%);
+
+    position: relative;
+    height: clamp(560px, 84vh, 820px);
+    border-radius: var(--radius-hero);
+    overflow: hidden;
+
+    @media (width < 640px) {
+      --overlay: linear-gradient(180deg, rgb(15 25 18 / 0.35) 0%, rgb(15 25 18 / 0) 40%, rgb(15 25 18 / 0.55) 100%);
+
+      height: 560px;
+      border-radius: var(--radius-block);
+    }
+  }
+
+  .hero__background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 65%;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+  }
+
+  .hero__logo {
+    position: absolute;
+    top: clamp(18px, 2.4vw, 32px);
+    left: 50%;
+    translate: -50% 0;
+    width: clamp(110px, 11vw, 150px);
+    height: auto;
+
+    @media (width < 640px) {
+      top: 18px;
+      width: 120px;
+    }
+  }
+
+  .hero__content {
+    position: absolute;
+    inset-inline: clamp(18px, 4vw, 56px);
+    bottom: clamp(18px, 4vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+    color: #fff;
+
+    @media (width < 640px) {
+      inset-inline: 18px;
+      bottom: 18px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+  }
+
+  .hero__tagline {
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.45;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero__book {
+    display: flex;
+    align-items: center;
+    height: clamp(50px, 4.4vw, 58px);
+    padding-inline: clamp(22px, 2.4vw, 32px);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(15px, 1.3vw, 17px);
+    border-radius: var(--radius-pill);
+  }
+
+  .hero__facebook {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(50px, 4.4vw, 58px);
+    height: clamp(50px, 4.4vw, 58px);
+    border: 1.5px solid rgb(255 255 255 / 0.7);
+    border-radius: 50%;
+
+    @media (width < 640px) {
+      display: none;
+    }
+  }
+</style>

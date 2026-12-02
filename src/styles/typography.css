@@ -1,0 +1,28 @@
+.heading-1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.heading-2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paragraph {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text);
+  text-wrap: pretty;
+}

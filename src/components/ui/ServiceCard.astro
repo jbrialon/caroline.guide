@@ -1,0 +1,156 @@
+---
+import { Image } from "astro:assets";
+import type { Service } from "../../data/services";
+
+interface Props {
+  service: Service;
+  open?: boolean;
+}
+
+const { service, open = false } = Astro.props;
+---
+
+<article class="service-card">
+  <button class="service-card__header" type="button" aria-expanded={open ? "true" : "false"}>
+    <Image class="service-card__image" src={service.image} alt="" width={288} />
+    <span class="service-card__heading">
+      <span class="service-card__title">{service.title}</span>
+      <span class="service-card__meta">
+        {service.duration && <>{service.duration} · </>}
+        <b class="service-card__price">{service.price}</b>
+      </span>
+    </span>
+    <span class="service-card__sign" aria-hidden="true"></span>
+  </button>
+  <div class="service-card__body">
+    <p class="paragraph">{service.text}</p>
+    {service.note && <p class="service-card__note">{service.note}</p>}
+  </div>
+</article>
+
+<script>
+  const desktopQuery = window.matchMedia("(width >= 640px)");
+  const headers = document.querySelectorAll<HTMLButtonElement>(".service-card__header");
+
+  // on desktop every card is open, so the headers stop acting as buttons
+  function syncWithScreen() {
+    for (const header of headers) {
+      header.disabled = desktopQuery.matches;
+    }
+  }
+
+  syncWithScreen();
+  desktopQuery.addEventListener("change", syncWithScreen);
+
+  for (const header of headers) {
+    header.addEventListener("click", () => {
+      const isOpen = header.getAttribute("aria-expanded") === "true";
+      header.setAttribute("aria-expanded", String(!isOpen));
+    });
+  }
+</script>
+
+<style>
+  .service-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+
+    @media (width < 640px) {
+      &:has([aria-expanded="false"]) .service-card__body {
+        display: none;
+      }
+    }
+  }
+
+  .service-card__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .service-card__image {
+    flex: none;
+    width: clamp(76px, 7vw, 96px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--radius-image);
+    object-fit: cover;
+
+    @media (width < 640px) {
+      width: 76px;
+    }
+  }
+
+  .service-card__heading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .service-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.2;
+  }
+
+  .service-card__meta {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .service-card__price {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .service-card__sign {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-page);
+    font-size: 18px;
+
+    &::before {
+      content: "+";
+    }
+
+    [aria-expanded="true"] > &::before {
+      content: "–";
+    }
+
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  .service-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px 16px 18px;
+  }
+
+  .service-card__note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--accent);
+  }
+</style>

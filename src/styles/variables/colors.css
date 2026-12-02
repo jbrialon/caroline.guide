@@ -1,0 +1,23 @@
+:root {
+  --green-500: oklch(0.5 0.09 150);
+  --rust-500: oklch(0.5 0.09 45);
+  --sage-100: #eef0e8;
+  --sage-200: #e3e6dc;
+  --sage-300: #d3d8cc;
+  --sage-500: #9aa39a;
+  --forest-600: #55615a;
+  --forest-700: #3a463e;
+  --forest-900: #1f2a22;
+
+  /* Roles */
+  --color-page: var(--sage-100);
+  --color-surface: #fff;
+  --color-ink: var(--forest-900);
+  --color-text: var(--forest-700);
+  --color-muted: var(--forest-600);
+  --color-dots: var(--sage-500);
+  --color-placeholder: var(--sage-300);
+  --color-border-soft: var(--sage-200);
+  --color-caleche: var(--green-500);
+  --color-mulet: var(--rust-500);
+}
