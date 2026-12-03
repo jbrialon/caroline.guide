@@ -4,8 +4,8 @@ import "../styles/style.css";
 import { site } from "../data/site";
 
 const title = site.name;
-const description = site.tagline;
-// social networks need absolute urls
+const description = site.description;
+
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL("/meta_image.jpeg", Astro.site);
 ---
@@ -38,5 +38,20 @@ const imageUrl = new URL("/meta_image.jpeg", Astro.site);
   </head>
   <body>
     <slot />
+    <script>
+      for (const image of document.querySelectorAll("img")) {
+        if (!image.complete) {
+          image.classList.add("is-loading");
+
+          image.addEventListener("load", () => {
+            image.classList.remove("is-loading");
+          }, { once: true });
+
+          image.addEventListener("error", () => {
+            image.classList.remove("is-loading");
+          }, { once: true });
+        }
+      }
+    </script>
   </body>
 </html>

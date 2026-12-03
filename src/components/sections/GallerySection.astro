@@ -1,0 +1,279 @@
+---
+import { Image } from "astro:assets";
+import { photos } from "../../data/photos";
+
+const counter = `1 / ${photos.length}`;
+---
+
+<section class="gallery" aria-label="Galerie photo">
+  <div class="gallery__header">
+    <h2 class="heading-2">Galerie</h2>
+    <span class="gallery__counter gallery__counter--top" aria-live="polite">{counter}</span>
+  </div>
+
+  <div class="gallery__frame">
+    {
+      photos.map((photo, index) => (
+        <Image
+          class="gallery__photo"
+          src={photo.image}
+          alt={photo.caption}
+          widths={[480, 720, 960, 1280, 1920]}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          hidden={index !== 0}
+        />
+      ))
+    }
+    <button class="gallery__zone gallery__zone--previous" type="button" data-step="-1" aria-label="Photo précédente"></button>
+    <button class="gallery__zone gallery__zone--next" type="button" data-step="1" aria-label="Photo suivante"></button>
+    <div class="gallery__arrows">
+      <button class="gallery__arrow" type="button" data-step="-1" aria-label="Photo précédente">←</button>
+      <button class="gallery__arrow" type="button" data-step="1" aria-label="Photo suivante">→</button>
+    </div>
+  </div>
+
+  <div class="gallery__footer">
+    <p class="gallery__caption">{photos[0].caption}</p>
+    <div class="gallery__pill">
+      <button class="gallery__pill-button" type="button" data-step="-1" aria-label="Photo précédente">‹</button>
+      <span class="gallery__counter">{counter}</span>
+      <button class="gallery__pill-button" type="button" data-step="1" aria-label="Photo suivante">›</button>
+    </div>
+  </div>
+
+  <div class="gallery__thumbnails">
+    {
+      photos.map((photo, index) => (
+        <button class="gallery__thumbnail" type="button" data-index={index} aria-label={`Photo ${index + 1}`} aria-current={index === 0 ? "true" : undefined}>
+          <Image class="gallery__thumbnail-image" src={photo.image} alt="" width={200} />
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>(".gallery");
+
+  if (gallery) {
+    const galleryPhotos = gallery.querySelectorAll<HTMLImageElement>(".gallery__photo");
+    const counters = gallery.querySelectorAll(".gallery__counter");
+    const caption = gallery.querySelector(".gallery__caption");
+    const thumbnails = gallery.querySelectorAll<HTMLButtonElement>(".gallery__thumbnail");
+    const photoCount = galleryPhotos.length;
+    let currentIndex = 0;
+
+    function wrapIndex(index: number) {
+      return (index + photoCount) % photoCount;
+    }
+
+    function showPhoto(index: number) {
+      currentIndex = wrapIndex(index);
+
+      galleryPhotos.forEach((photo, photoIndex) => {
+        photo.hidden = photoIndex !== currentIndex;
+      });
+      thumbnails.forEach((thumbnail, thumbnailIndex) => {
+        thumbnail.toggleAttribute("aria-current", thumbnailIndex === currentIndex);
+      });
+      for (const counter of counters) {
+        counter.textContent = `${currentIndex + 1} / ${photoCount}`;
+      }
+      if (caption) {
+        caption.textContent = galleryPhotos[currentIndex].alt;
+      }
+    }
+
+    for (const button of gallery.querySelectorAll<HTMLButtonElement>("[data-step]")) {
+      button.addEventListener("click", () => showPhoto(currentIndex + Number(button.dataset.step)));
+    }
+    for (const thumbnail of thumbnails) {
+      thumbnail.addEventListener("click", () => showPhoto(Number(thumbnail.dataset.index)));
+    }
+  }
+</script>
+
+<style>
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(48px, 7vw, 104px) clamp(20px, 3vw, 40px) 0;
+  }
+
+  .gallery__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .gallery__counter {
+    min-width: 40px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  .gallery__counter--top {
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  .gallery__frame {
+    position: relative;
+    height: clamp(440px, 52vw, 680px);
+    border-radius: clamp(24px, 2.5vw, 32px);
+    overflow: hidden;
+    background: var(--color-placeholder);
+
+    @media (width < 640px) {
+      height: auto;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-block);
+    }
+  }
+
+  .gallery__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      opacity var(--duration-slower) var(--ease-in-out),
+      display var(--duration-slower) allow-discrete;
+
+    /* The new photo fades in on top while the old one stays solid underneath */
+    &:not([hidden]) {
+      z-index: 1;
+    }
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .gallery__zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 0;
+    background: none;
+    outline-offset: -4px;
+
+    @media (width < 640px) {
+      display: none;
+    }
+  }
+
+  .gallery__zone--previous {
+    left: 0;
+    width: 40%;
+    cursor: w-resize;
+  }
+
+  .gallery__zone--next {
+    right: 0;
+    width: 60%;
+    cursor: e-resize;
+  }
+
+  .gallery__arrows {
+    position: absolute;
+    inset-inline: 12px;
+    bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  .gallery__arrow {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--color-ink);
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .gallery__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    @media (width < 640px) {
+      display: none;
+    }
+  }
+
+  .gallery__caption {
+    min-width: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .gallery__pill {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+  }
+
+  .gallery__pill-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .gallery__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  .gallery__thumbnail {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-image);
+    overflow: hidden;
+    opacity: 0.7;
+    cursor: pointer;
+
+    &[aria-current] {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 2px;
+      opacity: 1;
+    }
+  }
+
+  .gallery__thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

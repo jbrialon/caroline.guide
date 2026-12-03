@@ -23,8 +23,10 @@ const { service, open = false } = Astro.props;
     <span class="service-card__sign" aria-hidden="true"></span>
   </button>
   <div class="service-card__body">
-    <p class="paragraph">{service.text}</p>
-    {service.note && <p class="service-card__note">{service.note}</p>}
+    <div class="service-card__body-inner">
+      <p class="paragraph">{service.text}</p>
+      {service.note && <p class="service-card__note">{service.note}</p>}
+    </div>
   </div>
 </article>
 
@@ -32,7 +34,6 @@ const { service, open = false } = Astro.props;
   const desktopQuery = window.matchMedia("(width >= 640px)");
   const headers = document.querySelectorAll<HTMLButtonElement>(".service-card__header");
 
-  // on desktop every card is open, so the headers stop acting as buttons
   function syncWithScreen() {
     for (const header of headers) {
       header.disabled = desktopQuery.matches;
@@ -58,7 +59,9 @@ const { service, open = false } = Astro.props;
 
     @media (width < 640px) {
       &:has([aria-expanded="false"]) .service-card__body {
-        display: none;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
       }
     }
   }
@@ -127,9 +130,16 @@ const { service, open = false } = Astro.props;
     border-radius: 50%;
     background: var(--color-page);
     font-size: 18px;
+    transition: rotate var(--duration-base) var(--ease-out);
+
+    [aria-expanded="true"] > & {
+      rotate: 180deg;
+    }
 
     &::before {
       content: "+";
+      position: relative;
+      top: -1px;
     }
 
     [aria-expanded="true"] > &::before {
@@ -142,9 +152,20 @@ const { service, open = false } = Astro.props;
   }
 
   .service-card__body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      visibility var(--duration-base);
+  }
+
+  .service-card__body-inner {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-height: 0;
+    overflow: hidden;
     padding: 2px 16px 18px;
   }
 

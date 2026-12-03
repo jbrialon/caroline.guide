@@ -1,0 +1,141 @@
+---
+import { Image } from "astro:assets";
+import logoBlack from "../../assets/logo-black.png";
+import FacebookIcon from "../../icons/facebook.svg";
+import { site } from "../../data/site";
+---
+
+<footer class="footer">
+  <div class="footer__bar">
+    <Image class="footer__bar-logo" src={logoBlack} alt={site.name} width={104} />
+    <div class="footer__identity">
+      <span class="footer__name">{site.name}</span>
+      <span class="footer__location">Rioclar - Vallée de l'Ubaye</span>
+    </div>
+    <a class="footer__facebook lift" href={site.facebookUrl} target="_blank" rel="noopener" aria-label="Facebook">
+      <FacebookIcon width={18} height={18} />
+    </a>
+  </div>
+
+  <div class="footer__card">
+    <Image class="footer__card-logo" src={logoBlack} alt={site.name} width={160} />
+    <p class="footer__tagline">{site.footerTagline}</p>
+    <a class="footer__follow lift" href={site.facebookUrl} target="_blank" rel="noopener">
+      <FacebookIcon width={18} height={18} />
+      Suivre sur Facebook
+    </a>
+    <div class="footer__legal">
+      <span>© {site.name}</span>
+      <span>Rioclar - 04</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-surface);
+
+    @media (width < 640px) {
+      max-width: 480px;
+      margin-inline: auto;
+      border-radius: 28px 28px 0 0;
+    }
+  }
+
+  .footer__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 18px clamp(20px, 5vw, 68px);
+
+    @media (width < 640px) {
+      display: none;
+    }
+  }
+
+  .footer__bar-logo {
+    flex: none;
+    width: 52px;
+    height: auto;
+  }
+
+  .footer__identity {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .footer__name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+  }
+
+  .footer__location {
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .footer__facebook {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-page);
+  }
+
+  .footer__card {
+    display: none;
+
+    @media (width < 640px) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 20px 20px;
+      text-align: center;
+    }
+  }
+
+  .footer__card-logo {
+    width: 80px;
+    height: auto;
+  }
+
+  .footer__tagline {
+    max-width: 280px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .footer__follow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding-inline: 20px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .footer__legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-soft);
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+</style>
