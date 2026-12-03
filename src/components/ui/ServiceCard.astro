@@ -63,6 +63,10 @@ const { service, open = false } = Astro.props;
         opacity: 0;
         visibility: hidden;
       }
+
+      &:has([aria-expanded="false"]) .service-card__body-inner {
+        padding-block: 0;
+      }
     }
   }
 
@@ -167,6 +171,7 @@ const { service, open = false } = Astro.props;
     min-height: 0;
     overflow: hidden;
     padding: 2px 16px 18px;
+    transition: padding-block var(--duration-base) var(--ease-out);
   }
 
   .service-card__note {
