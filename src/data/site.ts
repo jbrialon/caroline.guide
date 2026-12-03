@@ -1,18 +1,35 @@
+import { fetchDirectus } from "../lib/directus";
+
+interface DirectusSite {
+  name: string;
+  title: string;
+  tagline: string;
+  description: string;
+  footer_tagline: string;
+  facebook_url: string;
+  phone: string;
+  email: string;
+  place_name: string;
+  place_description: string;
+  latitude: number;
+  longitude: number;
+}
+
+const row = await fetchDirectus<DirectusSite>("/items/site");
+
 export const site = {
-  name: "Les Crinières des Cimes",
-  tagline: "Vous proposent des balades en calèche.",
-  description:
-    "Balades en calèche au départ de Rioclar, portage muletier, débardage, travaux agricoles et pension pour chevaux dans la vallée de l'Ubaye, Alpes-de-Haute-Provence.",
-  footerTagline:
-    "Balades en calèche et portage muletier dans la vallée de l'Ubaye.",
-  facebookUrl:
-    "https://www.facebook.com/people/Les-Crini%C3%A8res-des-Cimes/100093817391165/",
-  phone: "+33 6 30 97 23 61",
-  email: "caroline.brialon@gmail.com",
+  name: row.name,
+  title: row.title,
+  tagline: row.tagline,
+  description: row.description,
+  footerTagline: row.footer_tagline,
+  facebookUrl: row.facebook_url,
+  phone: row.phone,
+  email: row.email,
   place: {
-    name: "Méolans-Revel",
-    description: "Village · Vallée de l'Ubaye",
-    latitude: 44.408493,
-    longitude: 6.535427,
+    name: row.place_name,
+    description: row.place_description,
+    latitude: row.latitude,
+    longitude: row.longitude,
   },
 };

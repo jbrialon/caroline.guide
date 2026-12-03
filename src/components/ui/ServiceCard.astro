@@ -12,7 +12,7 @@ const { service, open = false } = Astro.props;
 
 <article class="service-card">
   <button class="service-card__header" type="button" aria-expanded={open ? "true" : "false"}>
-    <Image class="service-card__image" src={service.image} alt="" width={288} />
+    <Image class="service-card__image" src={service.image.src} alt="" width={288} height={Math.round((288 * service.image.height) / service.image.width)} />
     <span class="service-card__heading">
       <span class="service-card__title">{service.title}</span>
       <span class="service-card__meta">

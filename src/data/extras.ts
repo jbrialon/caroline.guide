@@ -1,9 +1,11 @@
+import { fetchDirectus } from "../lib/directus";
+
 export interface Extra {
   label: string;
   price: string;
 }
 
-export const extras: Extra[] = [
-  { label: "Balade en musique", price: "+20 €" },
-  { label: "Mariages et événements", price: "à définir ensemble" },
-];
+export const extras = await fetchDirectus<Extra[]>("/items/extras", {
+  fields: "label,price",
+  sort: "id",
+});
