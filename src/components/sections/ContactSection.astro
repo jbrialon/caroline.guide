@@ -116,6 +116,10 @@ const mapLink = `https://www.google.com/maps/dir/?api=1&destination=${latitude},
     width: 100%;
     height: calc(100% + 44px);
     border: 0;
+
+    @media (width < 640px) {
+      height: calc(100% + 64px);
+    }
   }
 
   .contact__map-credit {
