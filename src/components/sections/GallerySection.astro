@@ -8,7 +8,9 @@ const counter = `1 / ${photos.length}`;
 <section class="gallery" aria-label="Galerie photo">
   <div class="gallery__header">
     <h2 class="heading-2">Galerie</h2>
-    <span class="gallery__counter gallery__counter--top" aria-live="polite">{counter}</span>
+    { photos.length > 1 &&
+      <span class="gallery__counter gallery__counter--top" aria-live="polite">{counter}</span>
+    }
   </div>
 
   <div class="gallery__frame">
@@ -16,7 +18,9 @@ const counter = `1 / ${photos.length}`;
       photos.map((photo, index) => (
         <Image
           class="gallery__photo"
-          src={photo.image}
+          src={photo.image.src}
+          width={photo.image.width}
+          height={photo.image.height}
           alt={photo.caption}
           widths={[480, 720, 960, 1280, 1920]}
           sizes="(min-width: 1280px) 1200px, 100vw"
@@ -34,18 +38,20 @@ const counter = `1 / ${photos.length}`;
 
   <div class="gallery__footer">
     <p class="gallery__caption">{photos[0].caption}</p>
-    <div class="gallery__pill">
-      <button class="gallery__pill-button" type="button" data-step="-1" aria-label="Photo précédente">‹</button>
-      <span class="gallery__counter">{counter}</span>
-      <button class="gallery__pill-button" type="button" data-step="1" aria-label="Photo suivante">›</button>
-    </div>
+      { photos.length > 1 && 
+        <div class="gallery__pill">
+          <button class="gallery__pill-button" type="button" data-step="-1" aria-label="Photo précédente"></button>
+          <span class="gallery__counter">{counter}</span>
+          <button class="gallery__pill-button" type="button" data-step="1" aria-label="Photo suivante"></button>
+        </div>
+      }
   </div>
 
   <div class="gallery__thumbnails">
     {
-      photos.map((photo, index) => (
+      photos.length > 1 && photos.map((photo, index) => (
         <button class="gallery__thumbnail" type="button" data-index={index} aria-label={`Photo ${index + 1}`} aria-current={index === 0 ? "true" : undefined}>
-          <Image class="gallery__thumbnail-image" src={photo.image} alt="" width={200} />
+          <Image class="gallery__thumbnail-image" src={photo.image.src} alt="" width={200} height={Math.round((200 * photo.image.height) / photo.image.width)} />
         </button>
       ))
     }
@@ -243,6 +249,35 @@ const counter = `1 / ${photos.length}`;
     color: inherit;
     font-size: 20px;
     cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+
+    &::before {
+      position: relative;
+      top: -1px;
+      transition: translate var(--duration-fast) var(--ease-out);
+    }
+
+    &[data-step="-1"]::before {
+      content: "‹";
+    }
+
+    &[data-step="1"]::before {
+      content: "›";
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-page);
+      }
+
+      &[data-step="-1"]:hover::before {
+        translate: -2px 0;
+      }
+
+      &[data-step="1"]:hover::before {
+        translate: 2px 0;
+      }
+    }
   }
 
   .gallery__thumbnails {

@@ -2,16 +2,18 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../components/sections/HeroSection.astro";
 import ServicesSection from "../components/sections/ServicesSection.astro";
-// import GallerySection from "../components/sections/GallerySection.astro";
+import GallerySection from "../components/sections/GallerySection.astro";
 import ContactSection from "../components/sections/ContactSection.astro";
 import FooterSection from "../components/sections/FooterSection.astro";
+
+import { photos } from "../data/photos";
 ---
 
 <BaseLayout>
   <main class="page">
     <HeroSection />
     <ServicesSection />
-    <!-- <GallerySection /> -->
+    {photos.length > 0 && <GallerySection />}
     <ContactSection />
   </main>
   <FooterSection />
